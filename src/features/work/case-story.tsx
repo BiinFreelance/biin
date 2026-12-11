@@ -20,9 +20,9 @@ export function CaseStory({
     { id: "outcome", title: "The outcome", body: study.outcome },
   ];
   return (
-    <article className="theme-light bg-bg text-fg">
+    <article data-work-story className="theme-light bg-bg text-fg">
       <header className="pt-28 md:pt-36">
-        <CaseCover study={study} story>
+        <CaseCover study={study} story scrollReveal>
           <p className="eyebrow text-white">
             BIIN / Concept study / {study.year}
           </p>

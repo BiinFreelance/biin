@@ -6,14 +6,16 @@ export function CaseCover({
   study,
   children,
   story = false,
+  scrollReveal = false,
 }: {
   study: CaseStudy;
   children?: ReactNode;
   story?: boolean;
+  scrollReveal?: boolean;
 }) {
   return (
     <div
-      className={`${styles.cover} ${story ? styles.storyCover : styles.cardCover} relative isolate flex overflow-hidden`}
+      className={`${styles.cover} ${story ? styles.storyCover : styles.cardCover} ${scrollReveal ? styles.scrollReveal : ""} relative isolate flex overflow-hidden`}
       style={{ backgroundImage: study.cover }}
     >
       <span aria-hidden="true" className={styles.coverPattern} />
