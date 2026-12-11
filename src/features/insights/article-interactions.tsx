@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
-import styles from "./article.module.css";
 
 export function ReadingTools({
   headings,
@@ -105,15 +104,6 @@ export function ReadingTools({
   );
   return (
     <>
-      <div
-        aria-hidden="true"
-        className="bg-line fixed inset-x-0 top-24 z-40 h-1"
-      >
-        <div
-          className={`${styles.readingProgress} bg-accent h-full origin-left`}
-          style={{ transform: `scaleX(${progress})` }}
-        />
-      </div>
       <aside className="hidden lg:block">
         <div className="sticky top-36">
           <p className="eyebrow text-accent mb-6">On this page</p>
