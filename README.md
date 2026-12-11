@@ -1,6 +1,6 @@
-# BIIN website — Phase 1
+# BIIN website — Phase 2
 
-This repository contains the foundation for BIIN's marketing site and the Phase 1 “Built on the baseline” home page. The other main pages still use phase placeholders. Client names, quotes, proof, metrics, and case-study records shown on the home page are illustrative until approved.
+This repository contains BIIN's marketing site foundation, the Phase 1 “Built on the baseline” home page, and Phase 2 service pages. Work, About, and Contact still use phase placeholders. Client names, quotes, proof, metrics, and case-study records are illustrative until approved.
 
 ## Setup
 
@@ -27,6 +27,7 @@ The project keeps npm's cache and logs in `.npm-cache` on this workspace drive. 
 - `src/components/motion` — progressive motion primitives
 - `src/components/layout` — header, footer, and page structures
 - `src/features/home` — Phase 1 construction hero, service bento, split scroll, pinned work, process, and testimonials
+- `src/features/services` — Phase 2 editorial service index and six service detail pages
 - `src/features/work` — reusable case-study card for the later work page
 - `src/content` — typed, CMS-ready records
 - `src/lib` — class merging, environment validation, and SEO

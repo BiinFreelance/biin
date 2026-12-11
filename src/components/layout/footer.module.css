@@ -116,6 +116,9 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .logoStage:not(.logoActive) svg :global([data-logo-part]) {
+    opacity: 0;
+  }
   .logoActive svg :global([data-logo-part="baseline"]) {
     animation: baselineIn 0.7s both;
   }

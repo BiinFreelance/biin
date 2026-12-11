@@ -1,0 +1,112 @@
+.filter {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding-inline: 1rem;
+  color: var(--surface-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.filter:hover,
+.filter:focus-visible {
+  color: var(--surface-fg);
+}
+.filterActive {
+  background: var(--surface-accent);
+  color: var(--surface-accent-fg);
+}
+.filterActive:hover,
+.filterActive:focus-visible {
+  color: var(--surface-accent-fg);
+}
+.serviceRow {
+  position: relative;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+.serviceRow:hover,
+.serviceRow:focus-visible {
+  background: var(--surface-card);
+}
+.preview {
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.18s,
+    visibility 0.18s;
+}
+.previewVisible {
+  opacity: 1;
+  visibility: visible;
+}
+.previewArt {
+  height: 7.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(
+    135deg,
+    var(--surface-card),
+    var(--surface-raised)
+  );
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .preview {
+    display: none !important;
+  }
+}
+.tocLink {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  padding: 0.8rem 0 0.8rem 1rem;
+  color: var(--surface-muted);
+  font-size: 0.875rem;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.tocLink:hover,
+.tocLink:focus-visible {
+  color: var(--surface-fg);
+}
+.tocActive {
+  border-color: var(--surface-accent);
+  color: var(--surface-accent);
+  font-weight: 600;
+}
+.faq {
+  interpolate-size: allow-keywords;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faqIcon {
+  transition: transform 0.3s var(--ease-out-expo);
+}
+.faq[open] .faqIcon {
+  transform: rotate(45deg);
+}
+@supports selector(::details-content) {
+  .faq::details-content {
+    height: 0;
+    overflow: hidden;
+    transition:
+      height 0.35s var(--ease-out-expo),
+      content-visibility 0.35s allow-discrete;
+  }
+  .faq[open]::details-content {
+    height: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq::details-content {
+    transition: none;
+  }
+}

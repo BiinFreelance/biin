@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/page-hero";
-import { PhasePlaceholder } from "@/components/layout/phase-placeholder";
+import { ServiceDetail } from "@/features/services/service-detail";
 import { services } from "@/content/services";
 import { buildMetadata } from "@/lib/seo";
 
@@ -36,7 +36,21 @@ export default async function ServicePage({
         title={service.title}
         lead={service.summary}
       />
-      <PhasePlaceholder />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: service.faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            })),
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
+      <ServiceDetail service={service} />
     </>
   );
 }

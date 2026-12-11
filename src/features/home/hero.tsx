@@ -1,5 +1,4 @@
 import { StepLine } from "@/components/brand/step-line";
-import { Magnetic } from "@/components/motion/magnetic";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { homeCopy } from "@/content/home";
@@ -7,6 +6,7 @@ import { BrandEngineFallback } from "./brand-engine-fallback";
 import { BrandEngineGate } from "./brand-engine-gate";
 import { HeroHeadline } from "./hero-headline";
 import { TriangleFieldGate } from "./triangle-field-gate";
+import { HomeCta } from "./cta";
 import styles from "./construction.module.css";
 
 export function HomeHero() {
@@ -36,11 +36,7 @@ export function HomeHero() {
               {hero.lead}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Magnetic>
-                <ButtonLink href="/contact" size="lg" arrow>
-                  Start a project
-                </ButtonLink>
-              </Magnetic>
+              <HomeCta />
               <ButtonLink href="/work" variant="outline" size="lg" arrow>
                 See our work
               </ButtonLink>
