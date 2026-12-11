@@ -1,5 +1,5 @@
 import { PageHero } from "@/components/layout/page-hero";
-import { PhasePlaceholder } from "@/components/layout/phase-placeholder";
+import { WorkIndex } from "@/features/work/work-index";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata(
@@ -7,15 +7,20 @@ export const metadata = buildMetadata(
   "Selected digital projects by BIIN.",
   "/work",
 );
-export default function WorkPage() {
+export default async function WorkPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tag?: string }>;
+}) {
+  const { tag } = await searchParams;
   return (
     <>
       <PageHero
         eyebrow="Selected work"
-        title="Work"
-        lead="A place for projects, partnerships, and measurable outcomes."
+        title="Proof, in numbers."
+        lead="Four illustrative project stories. Explore how connected thinking turns a challenge into a clearer next move."
       />
-      <PhasePlaceholder />
+      <WorkIndex initialTag={tag || "All"} />
     </>
   );
 }
