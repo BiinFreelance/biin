@@ -1,10 +1,17 @@
 import { Magnetic } from "@/components/motion/magnetic";
 import { ButtonLink } from "@/components/ui/button";
+import type { Route } from "next";
 
-export function HomeCta({ label = "Start a project" }: { label?: string }) {
+export function HomeCta({
+  label = "Start a project",
+  href = "/contact",
+}: {
+  label?: string;
+  href?: Route;
+}) {
   return (
     <Magnetic>
-      <ButtonLink href="/contact" size="lg" arrow>
+      <ButtonLink href={href} size="lg" arrow>
         {label}
       </ButtonLink>
     </Magnetic>
