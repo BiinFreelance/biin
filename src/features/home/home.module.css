@@ -39,3 +39,284 @@
     animation: none;
   }
 }
+
+.marqueeReverse :global(.marquee-track) {
+  animation-direction: reverse;
+}
+.outlineName {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--surface-fg);
+  transition: color 0.25s ease;
+}
+.outlineName:hover {
+  color: var(--surface-fg);
+}
+.miniUi {
+  height: 9.5rem;
+  overflow: hidden;
+  border: 1px solid var(--surface-line);
+  border-radius: 1rem;
+  background: var(--surface-bg);
+  padding: 1rem;
+  color: var(--surface-accent);
+}
+.miniBrowser {
+  height: 100%;
+  border: 1px solid var(--surface-line);
+  border-radius: 0.5rem;
+  background: var(--surface-card);
+  padding: 0.45rem;
+}
+.miniBrowserBar {
+  display: flex;
+  gap: 0.2rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--surface-line);
+}
+.miniBrowserBar i {
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  background: var(--surface-accent);
+}
+.miniHeroBlock {
+  width: 75%;
+  height: 2.3rem;
+  margin: 0.6rem 0;
+  border-radius: 0.35rem;
+  background: var(--surface-raised);
+  transition: width 0.7s var(--ease-out-expo);
+}
+.miniBlockRow {
+  display: flex;
+  gap: 0.35rem;
+}
+.miniBlockRow span {
+  flex: 1;
+  height: 2rem;
+  border-radius: 0.3rem;
+  background: var(--surface-raised);
+  opacity: 0.45;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s var(--ease-out-expo);
+}
+:global(.group:hover) .miniHeroBlock,
+:global(.group:focus-within) .miniHeroBlock,
+.miniUi[data-active="true"] .miniHeroBlock {
+  width: 95%;
+}
+:global(.group:hover) .miniBlockRow span,
+:global(.group:focus-within) .miniBlockRow span,
+.miniUi[data-active="true"] .miniBlockRow span {
+  opacity: 1;
+  transform: translateY(0);
+}
+.miniBlockRow span:nth-child(2) {
+  transition-delay: 0.12s;
+}
+.miniBlockRow span:nth-child(3) {
+  transition-delay: 0.24s;
+}
+.miniPipeline {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+.miniPipeline span {
+  border: 1px solid var(--surface-line);
+  border-radius: 999px;
+  padding: 0.5rem 0.65rem;
+  color: var(--surface-fg);
+  font-size: 0.7rem;
+  transition:
+    background 0.4s ease,
+    color 0.4s ease;
+}
+.miniPipeline i {
+  flex: 1;
+  height: 1px;
+  background: var(--surface-accent);
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+:global(.group:hover) .miniPipeline span,
+:global(.group:focus-within) .miniPipeline span,
+.miniUi[data-active="true"] .miniPipeline span {
+  background: var(--surface-accent);
+  color: var(--surface-accent-fg);
+}
+:global(.group:hover) .miniPipeline i,
+:global(.group:focus-within) .miniPipeline i,
+.miniUi[data-active="true"] .miniPipeline i {
+  transform: scaleX(1);
+}
+.miniPipeline span:nth-of-type(2) {
+  transition-delay: 0.2s;
+}
+.miniPipeline span:nth-of-type(3) {
+  transition-delay: 0.4s;
+}
+.miniSerp {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.65rem;
+}
+.miniSearchBar {
+  border-radius: 999px;
+  border: 1px solid var(--surface-line);
+  padding: 0.3rem 0.6rem;
+  color: var(--surface-muted);
+}
+.miniSerpRow,
+.miniSerpWinner {
+  border-radius: 0.35rem;
+  background: var(--surface-card);
+  padding: 0.28rem 0.5rem;
+  color: var(--surface-fg);
+}
+.miniSerpWinner {
+  color: var(--surface-accent);
+  transition: transform 0.6s var(--ease-out-expo);
+}
+:global(.group:hover) .miniSerpWinner,
+:global(.group:focus-within) .miniSerpWinner,
+.miniUi[data-active="true"] .miniSerpWinner {
+  transform: translateY(-1.25rem);
+}
+.miniBars {
+  position: relative;
+  display: flex;
+  height: 100%;
+  align-items: end;
+  gap: 0.5rem;
+  padding: 0.4rem;
+}
+.miniBars span {
+  flex: 1;
+  height: 45%;
+  border-radius: 0.25rem 0.25rem 0 0;
+  background: var(--surface-raised);
+  transform-origin: bottom;
+  transition: height 0.7s var(--ease-out-expo);
+}
+.miniBars span:nth-child(2) {
+  height: 35%;
+}
+.miniBars span:nth-child(3) {
+  height: 55%;
+}
+.miniBars span:nth-child(4) {
+  height: 45%;
+}
+.miniBars span:nth-child(5) {
+  height: 65%;
+}
+:global(.group:hover) .miniBars span:nth-child(2),
+:global(.group:focus-within) .miniBars span:nth-child(2),
+.miniUi[data-active="true"] .miniBars span:nth-child(2) {
+  height: 55%;
+}
+:global(.group:hover) .miniBars span:nth-child(4),
+:global(.group:focus-within) .miniBars span:nth-child(4),
+.miniUi[data-active="true"] .miniBars span:nth-child(4) {
+  height: 75%;
+}
+.miniBars svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.miniBars svg path {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 110;
+  transition: stroke-dashoffset 0.8s var(--ease-out-expo);
+}
+:global(.group:hover) .miniBars svg path,
+:global(.group:focus-within) .miniBars svg path,
+.miniUi[data-active="true"] .miniBars svg path {
+  stroke-dashoffset: 0;
+}
+.miniPhone {
+  width: 5rem;
+  height: 100%;
+  margin: auto;
+  overflow: hidden;
+  border: 2px solid var(--surface-accent);
+  border-radius: 0.8rem;
+  padding: 0.45rem;
+}
+.miniReels {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  gap: 0.3rem;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+.miniReels span {
+  display: grid;
+  width: 3.8rem;
+  place-items: center;
+  border-radius: 0.35rem;
+  background: var(--surface-raised);
+  color: var(--surface-fg);
+}
+:global(.group:hover) .miniReels,
+:global(.group:focus-within) .miniReels,
+.miniUi[data-active="true"] .miniReels {
+  transform: translateX(-4.1rem);
+}
+.miniAi {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+}
+.miniAi span {
+  border-radius: 0.6rem;
+  background: var(--surface-card);
+  padding: 0.45rem 0.7rem;
+  color: var(--surface-fg);
+}
+.miniAi span:nth-child(2) {
+  align-self: end;
+  opacity: 0.5;
+  transform: translateY(0.4rem);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+.miniAi svg {
+  height: 1.2rem;
+  width: 100%;
+}
+.miniAi svg path {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 140;
+  transition: stroke-dashoffset 0.6s ease;
+}
+:global(.group:hover) .miniAi span:nth-child(2),
+:global(.group:focus-within) .miniAi span:nth-child(2),
+.miniUi[data-active="true"] .miniAi span:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+}
+:global(.group:hover) .miniAi svg path,
+:global(.group:focus-within) .miniAi svg path,
+.miniUi[data-active="true"] .miniAi svg path {
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .miniUi *,
+  .outlineName {
+    transition: none !important;
+  }
+}

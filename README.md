@@ -1,6 +1,6 @@
 # BIIN website — Phase 1
 
-This repository contains the foundation for BIIN's marketing site and the Phase 1 home page. The other pages still use phase placeholders. The client names and case-study records shown on the home page are illustrative until approved.
+This repository contains the foundation for BIIN's marketing site and the Phase 1 “Built on the baseline” home page. The other main pages still use phase placeholders. Client names, quotes, proof, metrics, and case-study records shown on the home page are illustrative until approved.
 
 ## Setup
 
@@ -26,7 +26,7 @@ The project keeps npm's cache and logs in `.npm-cache` on this workspace drive. 
 - `src/components/ui` — reusable semantic UI
 - `src/components/motion` — progressive motion primitives
 - `src/components/layout` — header, footer, and page structures
-- `src/features/home` — Phase 1 editorial home sections and pinned showcase
+- `src/features/home` — Phase 1 construction hero, service bento, split scroll, pinned work, process, and testimonials
 - `src/features/work` — reusable case-study card for the later work page
 - `src/content` — typed, CMS-ready records
 - `src/lib` — class merging, environment validation, and SEO
@@ -37,4 +37,4 @@ The project keeps npm's cache and logs in `.npm-cache` on this workspace drive. 
 
 Update the relevant typed record in `src/content`, then replace that route's `PhasePlaceholder` with its real sections. Keep one H1 and use semantic color tokens. Dynamic service and work routes derive their static paths from the corresponding content arrays.
 
-The contact information, client names, and case studies are placeholders and should be replaced before launch. `NEXT_PUBLIC_SITE_URL` should be set to the canonical production URL.
+The contact information, client names, testimonials, and case studies are placeholders and should be replaced before launch. The newsletter server action validates email but deliberately does not store it until BIIN connects a mailing list. Privacy and terms pages are labelled drafts. `NEXT_PUBLIC_SITE_URL` should be set to the canonical production URL.

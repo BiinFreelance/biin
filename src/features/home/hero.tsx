@@ -1,12 +1,13 @@
-import { Logo } from "@/components/brand/logo";
 import { StepLine } from "@/components/brand/step-line";
-import { Tri } from "@/components/brand/tri";
 import { Magnetic } from "@/components/motion/magnetic";
-import { SplitHeading } from "@/components/motion/split-heading";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { homeCopy } from "@/content/home";
-import styles from "./home.module.css";
+import { BrandEngineFallback } from "./brand-engine-fallback";
+import { BrandEngineGate } from "./brand-engine-gate";
+import { HeroHeadline } from "./hero-headline";
+import { TriangleFieldGate } from "./triangle-field-gate";
+import styles from "./construction.module.css";
 
 export function HomeHero() {
   const { hero } = homeCopy;
@@ -15,31 +16,26 @@ export function HomeHero() {
       aria-label="Introduction"
       className="theme-light bg-bg text-fg relative min-h-svh overflow-hidden"
     >
-      <div
-        aria-hidden="true"
-        className="text-accent pointer-events-none absolute inset-x-0 top-[18%] flex justify-end overflow-hidden opacity-[.05]"
+      <TriangleFieldGate />
+      <Container
+        className={`${styles.heroContainer} relative flex min-h-svh flex-col justify-between gap-4 pt-30 pb-5 lg:pt-27 lg:pb-6`}
       >
-        <Logo
-          variant="secondary"
-          className="w-[min(95vw,82rem)] translate-x-[12%]"
-        />
-      </div>
-      <Container className="relative flex min-h-svh flex-col justify-between gap-10 pt-36 pb-7 md:pt-32 md:pb-10">
-        <div className="my-auto max-w-6xl">
-          <p className="eyebrow rounded-pill border-line bg-surface text-accent inline-flex items-center gap-3 border px-4 py-2">
-            <span
-              aria-hidden="true"
-              className={`${styles.statusDot} bg-accent size-2 rounded-full`}
-            />
-            {hero.status}
-          </p>
-          <SplitHeading
-            text={hero.title}
-            className={`${styles.heroTitle} type-display mt-8 max-w-6xl [font-size:clamp(3.25rem,7.1vw,8.5rem)] font-bold`}
-          />
-          <div className="mt-7 flex flex-col gap-7 md:mt-9 md:flex-row md:items-end md:justify-between">
-            <p className="type-lead text-muted max-w-xl">{hero.lead}</p>
-            <div className="flex flex-wrap items-center gap-3">
+        <div className="grid flex-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
+          <div className="relative z-10 lg:col-span-7">
+            <p className="eyebrow rounded-pill border-line bg-surface text-accent inline-flex items-center gap-3 border px-4 py-2">
+              <span
+                aria-hidden="true"
+                className="bg-accent size-2 rounded-full motion-safe:animate-pulse"
+              />
+              {hero.status}
+            </p>
+            <div className="mt-7">
+              <HeroHeadline lines={hero.lines} />
+            </div>
+            <p className="type-lead text-muted mt-7 max-w-[48ch]">
+              {hero.lead}
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Magnetic>
                 <ButtonLink href="/contact" size="lg" arrow>
                   Start a project
@@ -49,22 +45,39 @@ export function HomeHero() {
                 See our work
               </ButtonLink>
             </div>
+            <div className="mt-7 flex items-center gap-4">
+              <div aria-hidden="true" className="flex -space-x-2">
+                {["N", "A", "K", "O"].map((letter) => (
+                  <span
+                    key={letter}
+                    className="border-bg bg-surface-2 text-accent grid size-9 place-items-center rounded-full border-2 text-xs font-bold"
+                  >
+                    {letter}
+                  </span>
+                ))}
+              </div>
+              <p className="text-muted max-w-xs text-xs">
+                <span className="text-fg font-semibold">{hero.proof}</span>
+                <br />
+                Illustrative proof — replace before launch
+              </p>
+            </div>
+          </div>
+          <div className="relative z-0 lg:col-span-5">
+            <BrandEngineGate fallback={<BrandEngineFallback />} />
           </div>
         </div>
-        <div className="shrink-0">
-          <StepLine className="text-accent h-7 w-full" />
-          <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 md:grid-cols-4">
-            {hero.markers.map((marker, index) => (
-              <span
-                key={marker}
-                className="eyebrow text-muted flex items-center gap-2"
-              >
-                <Tri className="text-accent size-2" />{" "}
-                <span className="text-accent">0{index + 1}</span> {marker}
-              </span>
-            ))}
-          </div>
+        <div className="relative z-10 flex items-end justify-between gap-4">
+          <span className={`${styles.scrollCue} eyebrow text-accent`}>
+            Scroll to explore
+          </span>
+          <span className="eyebrow text-muted hidden md:block">
+            Built on the baseline / 2027
+          </span>
         </div>
+        <StepLine
+          className={`${styles.endLine} text-accent relative z-10 h-7 w-full`}
+        />
       </Container>
     </section>
   );

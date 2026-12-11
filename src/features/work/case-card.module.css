@@ -1,0 +1,9 @@
+.cover {
+  transform: skewX(var(--cover-skew, 0deg));
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover {
+    transform: none !important;
+  }
+}

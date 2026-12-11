@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "motion/react";
 import { Container } from "@/components/ui/container";
 import { homeCopy } from "@/content/home";
 import styles from "./home.module.css";
@@ -12,11 +17,27 @@ export function HorizontalShowcase({ children }: { children: ReactNode }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
   const [travel, setTravel] = useState(0);
+  const lastProgress = useRef(0);
+  const skewReset = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
   const x = useTransform(scrollYProgress, [0, 1], [0, -travel]);
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (!enabled || !sectionRef.current) return;
+    const delta = latest - lastProgress.current;
+    lastProgress.current = latest;
+    const skew = Math.max(-3, Math.min(3, delta * 420));
+    sectionRef.current.style.setProperty("--cover-skew", `${skew}deg`);
+    clearTimeout(skewReset.current);
+    skewReset.current = setTimeout(
+      () => sectionRef.current?.style.setProperty("--cover-skew", "0deg"),
+      130,
+    );
+  });
 
   useEffect(() => {
     const media = window.matchMedia(
@@ -46,6 +67,7 @@ export function HorizontalShowcase({ children }: { children: ReactNode }) {
       observer.disconnect();
       media.removeEventListener("change", measure);
       cancelAnimationFrame(frame);
+      clearTimeout(skewReset.current);
     };
   }, []);
 
@@ -76,7 +98,7 @@ export function HorizontalShowcase({ children }: { children: ReactNode }) {
     <section
       ref={sectionRef}
       data-enhanced={enabled}
-      className={`${styles.showcase} theme-dark bg-bg text-fg`}
+      className={`${styles.showcase} theme-light bg-bg text-fg`}
       style={pinned ? { height: `calc(100svh + ${travel}px)` } : undefined}
     >
       <div

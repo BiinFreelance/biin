@@ -2,15 +2,17 @@ import Link from "next/link";
 import type { Route } from "next";
 import { ArrowUpRight } from "lucide-react";
 import type { CaseStudy } from "@/content/work";
+import styles from "./case-card.module.css";
 
 export function CaseCard({ study }: { study: CaseStudy }) {
   return (
     <Link
       href={`/work/${study.slug}` as Route}
+      data-cursor="Drag / View"
       className="group rounded-card border-line bg-surface text-fg block min-w-0 overflow-hidden border focus-visible:outline-3 focus-visible:outline-offset-4"
     >
       <div
-        className="relative flex h-52 items-end overflow-hidden p-6 md:h-64 md:p-8"
+        className={`${styles.cover} relative flex h-52 items-end overflow-hidden p-6 md:h-64 md:p-8`}
         style={{ backgroundImage: study.cover }}
       >
         <span className="eyebrow rounded-pill border-line bg-surface text-fg border px-4 py-2">

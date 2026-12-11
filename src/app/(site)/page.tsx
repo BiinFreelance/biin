@@ -1,10 +1,11 @@
 import { HomeHero } from "@/features/home/hero";
 import { HomeClients } from "@/features/home/clients";
 import { HomeServices } from "@/features/home/services-bento";
+import { HomeSplitScroll } from "@/features/home/split-scroll";
 import { HomeSelectedWork } from "@/features/home/selected-work";
 import { HomeProcess } from "@/features/home/process";
 import { HomeStats } from "@/features/home/stats";
-import { HomeCta } from "@/features/home/cta";
+import { HomeTestimonials } from "@/features/home/testimonials";
 
 export default function HomePage() {
   return (
@@ -12,10 +13,11 @@ export default function HomePage() {
       <HomeHero />
       <HomeClients />
       <HomeServices />
+      <HomeSplitScroll />
       <HomeSelectedWork />
-      <HomeProcess />
       <HomeStats />
-      <HomeCta />
+      <HomeProcess />
+      <HomeTestimonials />
     </>
   );
 }

@@ -143,6 +143,18 @@ export function SiteHeader() {
           </div>
         </Container>
       </header>
+      <noscript>
+        <nav
+          aria-label="Mobile navigation"
+          className="theme-light bg-bg text-fg relative z-40 flex flex-wrap gap-4 px-4 pt-28 pb-4 md:hidden"
+        >
+          {nav.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </noscript>
       <AnimatePresence>
         {open && (
           <motion.div

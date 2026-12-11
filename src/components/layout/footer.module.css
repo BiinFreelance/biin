@@ -1,0 +1,173 @@
+.footer {
+  position: relative;
+  z-index: 0;
+}
+.curtain {
+  position: sticky;
+  bottom: 0;
+}
+.projectCircle {
+  position: relative;
+  display: grid;
+  width: 10rem;
+  height: 10rem;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-accent);
+  color: var(--surface-accent-fg);
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition:
+    transform 0.4s var(--ease-out-expo),
+    box-shadow 0.4s;
+}
+.projectCircle:hover {
+  transform: scale(1.06);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.17);
+}
+.riseWord {
+  display: inline-block;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .riseWord {
+      animation: footerRise 0.65s var(--ease-out-expo) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}
+@keyframes footerRise {
+  from {
+    transform: translateY(0.25em);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.linkArrow {
+  display: inline-block;
+  transition: transform 0.3s;
+}
+.footer a:hover .linkArrow,
+.footer a:focus-visible .linkArrow {
+  transform: translate(3px, -3px);
+}
+.logoStage {
+  overflow: hidden;
+}
+.logoStage svg {
+  transform: translateY(0);
+}
+.logoStage svg :global([data-logo-part="baseline"]) {
+  transform-origin: 50% 65%;
+}
+.logoStage svg :global([data-logo-part="b"]),
+.logoStage svg :global([data-logo-part="i1"]),
+.logoStage svg :global([data-logo-part="i2"]),
+.logoStage svg :global([data-logo-part="n"]) {
+  transition: transform 0.45s var(--ease-out-expo);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .logoStage
+    svg:has(:global([data-logo-part="b"]:hover))
+    :global([data-logo-part="b"]),
+  .logoStage
+    svg:has(:global([data-logo-part="i1"]:hover))
+    :global([data-logo-part="i1"]),
+  .logoStage
+    svg:has(:global([data-logo-part="i2"]:hover))
+    :global([data-logo-part="i2"]),
+  .logoStage
+    svg:has(:global([data-logo-part="n"]:hover))
+    :global([data-logo-part="n"]) {
+    transform: translateY(-10px);
+  }
+  .logoStage
+    svg:has(:global([data-logo-part="b"]:hover))
+    :global([data-logo-part="i1"]),
+  .logoStage
+    svg:has(:global([data-logo-part="i1"]:hover))
+    :global([data-logo-part="b"]),
+  .logoStage
+    svg:has(:global([data-logo-part="i1"]:hover))
+    :global([data-logo-part="i2"]),
+  .logoStage
+    svg:has(:global([data-logo-part="i2"]:hover))
+    :global([data-logo-part="i1"]),
+  .logoStage
+    svg:has(:global([data-logo-part="i2"]:hover))
+    :global([data-logo-part="n"]),
+  .logoStage
+    svg:has(:global([data-logo-part="n"]:hover))
+    :global([data-logo-part="i2"]) {
+    transform: translateY(-4px);
+  }
+  .logoStage svg :global([data-logo-part="triangles"]) {
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .logoStage:hover svg :global([data-logo-part="triangles"]) {
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logoActive svg :global([data-logo-part="baseline"]) {
+    animation: baselineIn 0.7s both;
+  }
+  .logoActive svg :global([data-logo-part="b"]) {
+    animation: letterIn 0.75s 0.1s both;
+  }
+  .logoActive svg :global([data-logo-part="i1"]) {
+    animation: letterIn 0.75s 0.2s both;
+  }
+  .logoActive svg :global([data-logo-part="i2"]) {
+    animation: letterIn 0.75s 0.3s both;
+  }
+  .logoActive svg :global([data-logo-part="n"]) {
+    animation: letterIn 0.75s 0.4s both;
+  }
+  .logoActive svg :global([data-logo-part="triangles"]) {
+    animation: triangleIn 0.65s 0.6s both;
+  }
+}
+@keyframes baselineIn {
+  from {
+    opacity: 0;
+    transform: scaleX(0.1);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+@keyframes letterIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes triangleIn {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 767px) {
+  .curtain {
+    position: relative;
+  }
+  .projectCircle {
+    width: 8rem;
+    height: 8rem;
+  }
+}

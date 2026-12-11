@@ -1,24 +1,47 @@
-// Phase 1 editorial copy. Client and work names below are illustrative until approved.
+// Names, endorsements, and metrics here are design placeholders until BIIN approves real evidence.
 export const homeCopy = {
   hero: {
-    status: "Booking projects for 2027",
-    title: "We engineer brands that grow.",
-    lead: "Strategy, technology, and creative thinking built to move your business forward.",
-    markers: ["Development", "Growth", "Brand", "Automation"],
+    status: "Now booking projects for 2027",
+    lines: ["We build the tech.", "We run the marketing.", "You grow."],
+    lead: "BIIN is an IT & digital marketing studio: engineering, cloud, SEO and performance under one roof, measured on revenue.",
+    proof: "Trusted by 60+ brands · 4.9/5 client rating",
   },
   clients: {
-    eyebrow: "Selected names / illustrative",
-    names: ["Northstar", "Atelier", "Kinetic", "Openfield"],
+    eyebrow: "Client names / illustrative",
+    names: [
+      "Northstar",
+      "Atelier",
+      "Kinetic",
+      "Openfield",
+      "Aperture",
+      "Meridian",
+    ],
   },
   services: {
-    eyebrow: "What we make possible",
-    title: "One team. Many ways forward.",
-    lead: "From the first idea to the next release, we connect the disciplines that help good businesses grow.",
+    eyebrow: "One connected studio",
+    title: "Six disciplines. One baseline.",
+    lead: "The work moves together, from first build to lasting growth.",
+  },
+  split: {
+    opening: "Most agencies do one.",
+    closing: "BIIN does both.",
+    build: ["Web & app development", "Cloud & DevOps", "AI & automation"],
+    grow: ["SEO & content", "Performance marketing", "Social & brand"],
   },
   work: {
     eyebrow: "Selected work / concept studies",
-    title: "Ideas in motion.",
-    lead: "A preview of the stories this space will tell. These examples are illustrative until real projects are approved.",
+    title: "Made to move things forward.",
+    lead: "Illustrative project stories. Real client work will appear here once approved.",
+  },
+  stats: {
+    eyebrow: "Built to connect",
+    title: "One baseline. More possibilities.",
+    items: [
+      { value: 6, suffix: "", label: "connected capabilities" },
+      { value: 4, suffix: "", label: "delivery stages" },
+      { value: 1, suffix: "", label: "integrated team" },
+      { value: 12, suffix: "", label: "month outlook" },
+    ],
   },
   process: {
     eyebrow: "How we work",
@@ -50,19 +73,33 @@ export const homeCopy = {
       },
     ],
   },
-  stats: {
-    eyebrow: "Built to connect",
-    title: "Different skills. One direction.",
-    items: [
-      { value: 6, suffix: "", label: "connected capabilities" },
-      { value: 4, suffix: "", label: "clear process stages" },
-      { value: 1, suffix: "", label: "integrated team" },
-      { value: 12, suffix: "", label: "month outlook" },
+  testimonials: {
+    eyebrow: "Client voices / illustrative",
+    quotes: [
+      {
+        quote:
+          "The team made a complicated problem feel clear, then built a solution we could grow with.",
+        name: "Illustrative client A",
+        role: "Founder",
+        metric: "Example outcome",
+      },
+      {
+        quote: "Strategy and delivery finally moved in the same direction.",
+        name: "Illustrative client B",
+        role: "Marketing lead",
+        metric: "Example outcome",
+      },
+      {
+        quote: "We could see the thinking behind every decision.",
+        name: "Illustrative client C",
+        role: "Product lead",
+        metric: "Example outcome",
+      },
     ],
   },
-  cta: {
-    eyebrow: "Your next chapter",
-    title: "Tell us where you want to be in twelve months.",
-    lead: "Bring us the goal, the obstacle, or the big unfinished idea. We will find the right starting point together.",
+  footer: {
+    eyebrow: "Have an idea?",
+    headline: "Let's build it together.",
+    studio: "Kochi, Kerala, India",
   },
 } as const;

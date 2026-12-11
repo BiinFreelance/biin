@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { services, type Service } from "@/content/services";
 import { homeCopy } from "@/content/home";
 import { cn } from "@/lib/cn";
+import { ServiceMiniUi } from "./service-mini-ui";
 
 const spans = [
   "lg:col-span-2 lg:row-span-2",
@@ -22,7 +23,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
   return (
     <SpotlightCard
       className={cn(
-        "group border-line relative flex min-h-64 flex-col justify-between border p-7 transition-colors md:p-9 lg:min-h-72",
+        "group border-line relative flex min-h-80 flex-col justify-between gap-5 border p-7 transition-colors md:p-9 lg:min-h-88",
         spans[index],
         featured && "theme-maroon bg-bg text-fg lg:min-h-[35rem]",
       )}
@@ -41,6 +42,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
           className="text-accent size-6 shrink-0 opacity-0 transition-[opacity,transform] duration-300 group-focus-within:rotate-45 group-focus-within:opacity-100 group-hover:rotate-45 group-hover:opacity-100 motion-reduce:transition-none"
         />
       </div>
+      <ServiceMiniUi slug={service.slug} />
       <div className="pointer-events-none relative">
         <h3 className="type-h3 text-fg max-w-lg font-semibold">
           {service.title}
@@ -67,7 +69,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
 export function HomeServices() {
   const { eyebrow, title, lead } = homeCopy.services;
   return (
-    <section className="theme-light section-y bg-bg text-fg">
+    <section className="theme-dark section-y bg-bg text-fg">
       <Container>
         <SectionHeading eyebrow={eyebrow} title={title} description={lead} />
         <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-flow-dense lg:grid-cols-6">

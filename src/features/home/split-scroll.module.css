@@ -1,0 +1,91 @@
+.section {
+  padding-block: clamp(5rem, 10vw, 10rem);
+}
+.stage {
+  display: grid;
+  gap: 3rem;
+}
+.opening,
+.closing {
+  text-align: center;
+}
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+}
+.panel {
+  display: flex;
+  min-height: 26rem;
+  align-items: center;
+  padding: clamp(2rem, 6vw, 7rem);
+}
+.panel ul {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+  color: var(--surface-muted);
+}
+.panel li {
+  border-top: 1px solid var(--surface-line);
+  padding-top: 0.65rem;
+}
+.splitLine {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: calc(50% - 20px);
+  width: 40px;
+  height: 100%;
+  color: var(--color-blush-200);
+  pointer-events: none;
+}
+.section[data-enhanced="true"] {
+  height: 240svh;
+  padding: 0;
+}
+.section[data-enhanced="true"] .stage {
+  position: sticky;
+  top: 0;
+  display: block;
+  height: 100svh;
+  overflow: hidden;
+}
+.section[data-enhanced="true"] .opening,
+.section[data-enhanced="true"] .closing {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.section[data-enhanced="true"] .panels {
+  position: absolute;
+  inset: 0;
+}
+.section[data-enhanced="true"] .panel {
+  min-height: 100svh;
+}
+@media (max-width: 1023px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+  .splitLine {
+    display: none;
+  }
+  .panel {
+    min-height: 18rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section[data-enhanced="true"] {
+    height: auto;
+    padding-block: 5rem;
+  }
+  .section[data-enhanced="true"] .stage {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+}
