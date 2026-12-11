@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="960" viewBox="0 0 800 960" role="img" aria-label="Creative lead placeholder portrait">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#741019"/><stop offset=".55" stop-color="#d68b94"/><stop offset="1" stop-color="#f7e4de"/></linearGradient></defs>
+  <rect width="800" height="960" fill="url(#g)"/>
+  <circle cx="660" cy="205" r="285" fill="#f7e4de" opacity=".12"/>
+  <path d="M0 720 800 250v710H0Z" fill="#400c11" opacity=".18"/>
+  <text x="400" y="565" text-anchor="middle" font-family="Poppins, sans-serif" font-size="260" font-weight="700" fill="#fff" opacity=".82">CL</text>
+</svg>
