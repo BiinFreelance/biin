@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+.tmp
+.npm-cache
+.chrome-test
+.chrome-cdp
+.chrome-phase1
+home-mobile.png

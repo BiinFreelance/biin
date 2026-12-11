@@ -1,0 +1,41 @@
+.heroTitle :global(.split-word > span) {
+  /* Keep the LCP headline visible in SSR and with JavaScript disabled. */
+  animation: none;
+}
+
+@keyframes statusPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.7);
+  }
+}
+
+.statusDot {
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+.showcase .track {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.showcase[data-enhanced="true"] .track {
+  display: flex;
+  width: max-content;
+}
+
+.showcase[data-enhanced="true"] .track > * {
+  flex: 0 0 min(65vw, 55rem);
+  width: min(65vw, 55rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statusDot {
+    animation: none;
+  }
+}
