@@ -1,0 +1,44 @@
+---
+title: "AI automation with a human check"
+slug: ai-automation-with-a-human-check
+excerpt: "A grounded pattern for introducing automation where review and accountability still matter."
+category: AI
+tags: [AI, Automation, Operations]
+author: maya
+publishedAt: 2026-06-10
+featured: false
+draft: false
+---
+
+## Choose a narrow, repeatable task
+
+PLACEHOLDER editorial article. Automation works best when the inputs, desired output and approval point are clear. Begin with a task where a person can easily verify the result.
+
+![A stepped path from discovery to learning](/insights/system-map.svg)
+
+### Put review in the workflow
+
+- Show the source material beside the suggestion.
+- Make edits and rejection easy.
+- Record which failure modes recur.
+
+> A useful assistant makes a decision easier to inspect.
+
+## Measure time and quality
+
+```ts title="review.ts"
+const result = {
+  suggested: true,
+  reviewedBy: "human",
+  accepted: false,
+};
+```
+
+<Callout type="note">
+  Keep sensitive data out of a prototype until the handling and retention rules
+  are clear.
+</Callout>
+
+## Expand only after evidence
+
+Watch error rates, review time and user trust. Add a second workflow only when the first one is stable and its boundaries are understood.

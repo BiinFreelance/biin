@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { buildMetadata } from "@/lib/seo";
 import { env } from "@/lib/env";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const poppins = localFont({

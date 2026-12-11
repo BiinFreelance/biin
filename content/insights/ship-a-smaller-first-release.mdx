@@ -1,0 +1,49 @@
+---
+title: "Ship a smaller first release without losing the vision"
+slug: ship-a-smaller-first-release
+excerpt: "A practical way to choose the first useful slice of a product and keep the larger roadmap intact."
+category: Engineering
+tags: [Product, Architecture, Delivery]
+author: maya
+publishedAt: 2026-11-24
+updatedAt: 2026-12-02
+featured: true
+draft: false
+---
+
+## Start with the decision a user needs to make
+
+PLACEHOLDER editorial article. A useful first release is not a miniature version of every future feature. It should help one person complete one meaningful job, then give the team evidence about what to build next.
+
+![A stepped path from discovery to learning](/insights/system-map.svg)
+
+### Map the smallest complete journey
+
+Write down the moment a customer arrives, the action they take, and the result they can see. A journey that stops before a useful result is merely a demo. We usually test each proposed feature against three questions:
+
+- Does this step help the user finish the job?
+- Can we learn from its use after launch?
+- Can it be built with a quality bar we can maintain?
+
+> The first release should make the next decision easier, not pretend every decision has already been made.
+
+## Leave room for change in the code
+
+An early architecture can be modest without becoming disposable. Use clear boundaries around data and integrations, and keep the first workflow observable.
+
+```ts title="release-plan.ts" {2}
+const release = {
+  outcome: "Complete a request",
+  measure: "Successful requests per week",
+  nextQuestion: "Where do people stop?",
+};
+```
+
+<Callout type="tip">
+  Put the outcome and its measure next to the sprint plan. They belong in the
+  same conversation.
+</Callout>
+
+## Build the learning loop
+
+Set a review date before shipping. Look at support conversations, completion rates, and the time it takes to make a small change. The roadmap should then respond to what people actually do.

@@ -1,0 +1,41 @@
+---
+title: "Cloud costs that teach you something"
+slug: cloud-costs-that-teach-you-something
+excerpt: "Turn an infrastructure bill into a useful map of capacity, ownership and product demand."
+category: Cloud
+tags: [Cloud, Observability, Operations]
+author: maya
+publishedAt: 2026-10-30
+featured: false
+draft: false
+---
+
+## Give each service an owner
+
+PLACEHOLDER editorial article. A cloud bill is difficult to improve when every line item is anonymous. Start with a small naming convention that identifies the service, environment and person responsible.
+
+![A stepped path from discovery to learning](/insights/system-map.svg)
+
+### Tag the resources that matter first
+
+- Separate production from staging.
+- Tag expensive shared resources.
+- Review idle capacity before changing architecture.
+
+> Cost visibility is an operations habit, not a one-time cleanup.
+
+## Watch cost beside demand
+
+The cheapest month is not always the healthiest. Compare spend with successful requests, active customers, and response time. A rise in cost can be acceptable when demand grows faster.
+
+```txt title="review.txt"
+Service: customer-api
+Owner: platform team
+Signal: cost per successful request
+```
+
+<Stat value="3" label="signals to review together" />
+
+## Review before optimizing
+
+Choose a weekly review that can lead to one clear action. Explain the expected change, make it, and watch the effect before moving to the next line item.

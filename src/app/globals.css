@@ -85,6 +85,36 @@
   --surface-accent: #fff;
   --surface-accent-fg: #141414;
 }
+.theme-ink600 {
+  --surface-bg: #505050;
+  --surface-card: #383838;
+  --surface-raised: #686868;
+  --surface-fg: #fff;
+  --surface-muted: #f7e4de;
+  --surface-line: #cecece;
+  --surface-accent: #f7e4de;
+  --surface-accent-fg: #141414;
+}
+.theme-maroon500 {
+  --surface-bg: #aa3447;
+  --surface-card: #8f1d2c;
+  --surface-raised: #741019;
+  --surface-fg: #fff;
+  --surface-muted: #f7e4de;
+  --surface-line: #e6b4b9;
+  --surface-accent: #f7e4de;
+  --surface-accent-fg: #741019;
+}
+.theme-ai {
+  --surface-bg: #141414;
+  --surface-card: #252525;
+  --surface-raised: #383838;
+  --surface-fg: #fff;
+  --surface-muted: #cecece;
+  --surface-line: #686868;
+  --surface-accent: #d68b94;
+  --surface-accent-fg: #141414;
+}
 
 @layer base {
   ::selection {
@@ -93,6 +123,9 @@
   }
   html {
     scroll-behavior: smooth;
+  }
+  html.lenis {
+    scroll-behavior: auto;
   }
   body {
     background: var(--surface-bg);
@@ -310,6 +343,7 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;

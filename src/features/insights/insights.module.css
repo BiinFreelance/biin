@@ -1,0 +1,96 @@
+.card {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.card:hover,
+.card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgb(20 20 20 / 0.1);
+}
+.stretched::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.stretched {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.3s ease;
+}
+.card:hover .stretched,
+.card:focus-within .stretched {
+  background-size: 100% 1px;
+}
+.coverClip {
+  overflow: hidden;
+}
+.coverScale {
+  transition: transform 0.35s ease;
+}
+.articleCover {
+  transform: scale(0.94);
+  border-radius: 0;
+}
+@supports (animation-timeline: view()) {
+  .articleCover {
+    animation: cover-arrive linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+  .homeGrid > * {
+    animation: insight-arrive 0.6s ease both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
+  }
+}
+@keyframes cover-arrive {
+  to {
+    transform: scale(1);
+    border-radius: 1.75rem;
+  }
+}
+@keyframes insight-arrive {
+  from {
+    opacity: 0.55;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.card:hover .coverScale,
+.card:focus-within .coverScale {
+  transform: scale(1.04);
+}
+.arrow {
+  transition: transform 0.25s ease;
+}
+.card:hover .arrow,
+.card:focus-within .arrow {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .articleCover {
+    transform: none;
+    border-radius: 1.75rem;
+    animation: none;
+  }
+  .homeGrid > * {
+    animation: none;
+  }
+  .card,
+  .coverScale,
+  .arrow,
+  .stretched {
+    transition: none;
+  }
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+}

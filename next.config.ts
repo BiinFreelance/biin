@@ -4,6 +4,32 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   typedRoutes: true,
   images: { formats: ["image/avif", "image/webp"] },
+  async rewrites() {
+    const insightCategories = [
+      ["Engineering", "engineering"],
+      ["Cloud", "cloud"],
+      ["SEO", "seo"],
+      ["Performance", "performance"],
+      ["Brand & Social", "brand-social"],
+      ["AI", "ai"],
+    ];
+    return {
+      beforeFiles: insightCategories.flatMap(([name, slug]) => [
+        {
+          source: "/insights",
+          has: [{ type: "query" as const, key: "category", value: name }],
+          destination: `/insights/category/${slug}`,
+        },
+        {
+          source: "/insights/page/:n",
+          has: [{ type: "query" as const, key: "category", value: name }],
+          destination: `/insights/category/${slug}/page/:n`,
+        },
+      ]),
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async headers() {
     return [
       {

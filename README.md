@@ -18,10 +18,13 @@ Open `http://localhost:3000`. Run `npm run check` before committing. It runs ESL
 - `src/app/(site)/`: public routes and their metadata.
 - `src/features/`: page sections and interactive components.
 - `src/content/`: editable copy, service and work data, and structured content.
+- `content/insights/*.mdx`: Insights articles. `src/lib/insights.ts` validates frontmatter and provides the repository API.
 - `src/components/`: shared layout, UI, and motion primitives.
 - `src/lib/`: environment validation and SEO helpers.
 
 Server Components render the primary content. Interactive sections respect reduced motion, and the core pages remain readable without JavaScript. The `/styleguide` route is an internal reference and is excluded from indexing.
+
+Insights articles and category variants are generated at build time. Category links keep `?category=` in the browser URL and rewrite to the matching static page, so filtering still works without JavaScript. Pagination appears when a category or the full collection exceeds nine published posts.
 
 ## Vercel deployment
 
@@ -36,6 +39,7 @@ Server Components render the primary content. Interactive sections respect reduc
 
 - Replace all placeholder copy, client names and logos, testimonials, proof metrics, and endorsements with approved material in `src/content/home.ts` and related content.
 - Replace illustrative work case studies, results, cover art, client details, and quotes in `src/content/work.ts`; verify each case's metadata and Open Graph image.
+- Replace the seven Insights placeholder articles, editorial author profiles, and illustrative artwork with approved writing and assets. Connect or remove the Insights newsletter and article feedback stubs; neither stores submissions yet.
 - Replace About timeline milestones, team names, roles, LinkedIn links, and initials portraits with approved details and real photos in `src/content/about.ts`.
 - Replace static email, phone, address, office hours, and social URLs in `src/content/site.ts` and `src/content/contact.ts` with BIIN's actual contact details.
 - Configure and test `CONTACT_WEBHOOK_URL` end to end. The current per-IP rate limit is in process memory; use a shared store before scaling to multiple instances. Connect or remove the newsletter form, which currently does not subscribe visitors.
