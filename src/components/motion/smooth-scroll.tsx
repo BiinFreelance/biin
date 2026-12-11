@@ -5,18 +5,31 @@ import Lenis from "lenis";
 
 export function SmoothScroll() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Touch input should keep the browser's native momentum and gesture handling.
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (
+      reducedMotion.matches ||
+      navigator.maxTouchPoints > 0 ||
+      window.matchMedia("(pointer: coarse)").matches
+    ) {
+      const scrollTop = () =>
+        window.scrollTo({
+          top: 0,
+          behavior: reducedMotion.matches ? "instant" : "smooth",
+        });
+      window.addEventListener("biin:scroll-top", scrollTop);
+      return () => window.removeEventListener("biin:scroll-top", scrollTop);
+    }
+
     const lenis = new Lenis({
       smoothWheel: true,
-      syncTouch: true,
-      syncTouchLerp: 0.08,
       anchors: true,
       allowNestedScroll: true,
       stopInertiaOnNavigate: true,
       respectReducedMotion: true,
     });
-    const scrollTop = () => lenis.scrollTo(0, { duration: 1.2 });
-    window.addEventListener("biin:scroll-top", scrollTop);
+    const lenisScrollTop = () => lenis.scrollTo(0, { duration: 1.2 });
+    window.addEventListener("biin:scroll-top", lenisScrollTop);
     let frame = 0;
     const tick = (time: number) => {
       lenis.raf(time);
@@ -26,7 +39,7 @@ export function SmoothScroll() {
     return () => {
       cancelAnimationFrame(frame);
       lenis.destroy();
-      window.removeEventListener("biin:scroll-top", scrollTop);
+      window.removeEventListener("biin:scroll-top", lenisScrollTop);
     };
   }, []);
   return null;

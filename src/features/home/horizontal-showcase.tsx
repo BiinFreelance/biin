@@ -41,20 +41,19 @@ export function HorizontalShowcase({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const media = window.matchMedia(
-      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
     );
     let frame = 0;
     const measure = () => {
-      setEnabled(media.matches);
+      const canPin = media.matches && navigator.maxTouchPoints === 0;
+      setEnabled(canPin);
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const viewport = viewportRef.current;
         const track = trackRef.current;
         if (!viewport || !track) return;
         setTravel(
-          media.matches
-            ? Math.max(0, track.scrollWidth - viewport.clientWidth)
-            : 0,
+          canPin ? Math.max(0, track.scrollWidth - viewport.clientWidth) : 0,
         );
       });
     };

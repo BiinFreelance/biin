@@ -29,9 +29,10 @@ export function HomeSplitScroll() {
   const lineLength = useTransform(scrollYProgress, [0.25, 0.75], [0, 1]);
   useEffect(() => {
     const media = window.matchMedia(
-      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
     );
-    const update = () => setEnhanced(media.matches);
+    const update = () =>
+      setEnhanced(media.matches && navigator.maxTouchPoints === 0);
     media.addEventListener("change", update);
     update();
     return () => media.removeEventListener("change", update);
