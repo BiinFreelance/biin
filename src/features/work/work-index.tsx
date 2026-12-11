@@ -34,6 +34,7 @@ export function WorkIndex({ initialTag }: { initialTag: string }) {
       aria-label="Selected projects"
     >
       <Container>
+        <h2 className="sr-only">Selected projects</h2>
         <div className="border-line flex flex-wrap items-center justify-between gap-5 border-b pb-8">
           <p className="eyebrow text-muted">Explore by discipline</p>
           <nav aria-label="Filter work" className="flex flex-wrap gap-2">

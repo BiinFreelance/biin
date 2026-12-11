@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Route } from "next";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/ui/container";
 import { nav } from "@/content/site";
 import { cn } from "@/lib/cn";
+import styles from "./site-header.module.css";
 
 export function SiteHeader() {
   const path = usePathname();
@@ -18,7 +18,6 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const menuNav = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
 
   useEffect(() => {
     let last = window.scrollY;
@@ -56,6 +55,13 @@ export function SiteHeader() {
         ) {
           event.preventDefault();
           last.focus();
+        } else if (
+          event.shiftKey &&
+          document.activeElement === first &&
+          menuButton.current
+        ) {
+          event.preventDefault();
+          menuButton.current.focus();
         } else if (!event.shiftKey && document.activeElement === last) {
           event.preventDefault();
           menuButton.current?.focus();
@@ -81,6 +87,7 @@ export function SiteHeader() {
     <>
       <div className="scroll-progress theme-light" aria-hidden="true" />
       <header
+        style={{ viewTransitionName: "site-header" }}
         className={cn(
           "fixed inset-x-0 top-4 z-50 transition-transform duration-500",
           hidden && !open && "-translate-y-[150%]",
@@ -115,15 +122,7 @@ export function SiteHeader() {
                   className="rounded-pill text-fg hover:text-accent relative px-4 py-2 text-sm font-medium transition-colors"
                 >
                   {path === item.href && (
-                    <motion.span
-                      layoutId="active-nav"
-                      className="rounded-pill bg-surface-2 absolute inset-0"
-                      transition={{
-                        type: "spring",
-                        stiffness: 350,
-                        damping: 30,
-                      }}
-                    />
+                    <span className="rounded-pill bg-surface-2 absolute inset-0" />
                   )}
                   <span className="relative">{item.label}</span>
                 </Link>
@@ -155,47 +154,36 @@ export function SiteHeader() {
           ))}
         </nav>
       </noscript>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Site menu"
-            key="mobile-menu"
-            className="theme-maroon bg-bg text-fg fixed inset-0 z-40 flex items-center md:hidden"
-            initial={{
-              clipPath: reduced ? "inset(0)" : "circle(0% at 90% 5%)",
-            }}
-            animate={{ clipPath: "circle(150% at 90% 5%)" }}
-            exit={{ clipPath: reduced ? "inset(0)" : "circle(0% at 90% 5%)" }}
-            transition={{
-              duration: reduced ? 0 : 0.65,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-          >
-            <Container>
-              <nav
-                ref={menuNav}
-                aria-label="Mobile"
-                className="flex flex-col gap-4 pt-20"
-              >
-                {nav.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href as Route}
-                    onClick={() => setOpen(false)}
-                    aria-current={path === item.href ? "page" : undefined}
-                    className="type-h2 border-line text-fg border-b py-2 focus-visible:outline-offset-2"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </nav>
-            </Container>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open && (
+        <div
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+          key="mobile-menu"
+          className={`${styles.mobileMenu} theme-maroon bg-bg text-fg fixed inset-0 z-40 flex items-center md:hidden`}
+        >
+          <Container>
+            <nav
+              ref={menuNav}
+              aria-label="Mobile"
+              className="flex flex-col gap-4 pt-20"
+            >
+              {nav.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href as Route}
+                  onClick={() => setOpen(false)}
+                  aria-current={path === item.href ? "page" : undefined}
+                  className="type-h2 border-line text-fg border-b py-2 focus-visible:outline-offset-2"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </Container>
+        </div>
+      )}
     </>
   );
 }

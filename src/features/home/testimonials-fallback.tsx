@@ -3,6 +3,8 @@ import { homeCopy } from "@/content/home";
 export function TestimonialsFallback() {
   return (
     <div
+      role="region"
+      tabIndex={0}
       className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5"
       aria-label="Illustrative testimonial previews"
     >

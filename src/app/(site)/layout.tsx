@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { CustomCursor } from "@/components/motion/custom-cursor";
@@ -32,12 +33,14 @@ export default function SiteLayout({
       />
       <SiteHeader />
       <CustomCursor />
-      <main
-        id="main-content"
-        className="bg-bg relative z-10 overflow-clip rounded-b-[2.5rem] shadow-[0_2rem_4rem_rgb(0_0_0_/_0.2)]"
-      >
-        {children}
-      </main>
+      <ViewTransition name="page-content">
+        <main
+          id="main-content"
+          className="bg-bg relative z-10 overflow-clip rounded-b-[2.5rem] shadow-[0_2rem_4rem_rgb(0_0_0_/_0.2)]"
+        >
+          {children}
+        </main>
+      </ViewTransition>
       <SiteFooter />
     </>
   );

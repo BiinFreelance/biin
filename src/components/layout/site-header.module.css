@@ -1,0 +1,16 @@
+.mobileMenu {
+  animation: menu-open 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes menu-open {
+  from {
+    clip-path: circle(0% at 90% 5%);
+  }
+  to {
+    clip-path: circle(150% at 90% 5%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobileMenu {
+    animation: none;
+  }
+}

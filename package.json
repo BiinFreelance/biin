@@ -12,6 +12,8 @@
     "check": "npm run lint && npm run typecheck && prettier --check . && npm run build"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "clsx": "latest",
     "lenis": "latest",
     "lucide-react": "latest",

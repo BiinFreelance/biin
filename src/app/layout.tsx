@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { buildMetadata } from "@/lib/seo";
 import { env } from "@/lib/env";
@@ -30,6 +32,7 @@ const poppins = localFont({
   ],
   variable: "--font-poppins",
   display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -49,6 +52,8 @@ export default function RootLayout({
       <body className="theme-light">
         <SmoothScroll />
         {children}
+        {process.env.VERCEL && <Analytics />}
+        {process.env.VERCEL && <SpeedInsights />}
       </body>
     </html>
   );
