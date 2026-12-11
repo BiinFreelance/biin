@@ -11,12 +11,12 @@ export function TestimonialsFallback() {
           key={quote.name}
           className="rounded-card border-line bg-surface min-w-[min(85vw,50rem)] snap-center border p-7 md:p-12"
         >
-          <blockquote className="type-h3 font-normal">
+          <blockquote className="text-[clamp(1.65rem,3vw,3rem)] leading-[1.2] font-normal tracking-[-0.035em]">
             “{quote.quote}”
           </blockquote>
           <figcaption className="border-line text-muted mt-9 border-t pt-5 text-sm">
-            <strong className="text-fg">{quote.name}</strong> · {quote.role} ·{" "}
-            {quote.metric}
+            <strong className="text-fg block">{quote.name}</strong>
+            {quote.role} · {quote.metric}
           </figcaption>
         </figure>
       ))}

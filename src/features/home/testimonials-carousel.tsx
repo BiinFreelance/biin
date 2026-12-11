@@ -72,17 +72,19 @@ export function TestimonialsCarousel() {
     >
       <div
         aria-hidden="true"
-        className="rounded-card border-line bg-surface-2 absolute inset-x-5 top-4 bottom-0 rotate-2 border"
+        className="rounded-card border-line bg-surface-2 absolute inset-x-4 top-3 bottom-0 rotate-1 border"
       />
       <div
-        aria-hidden="true"
-        className="rounded-card border-line bg-surface absolute inset-x-2 top-2 bottom-0 -rotate-1 border"
-      />
-      <div
-        className="rounded-card border-line bg-surface relative min-h-80 overflow-hidden border p-7 md:min-h-96 md:p-12"
+        className="rounded-card border-line bg-surface relative flex min-h-80 flex-col justify-between overflow-hidden border p-7 md:min-h-88 md:p-12"
         aria-live={announcing ? "polite" : "off"}
         aria-atomic="true"
       >
+        <span
+          aria-hidden="true"
+          className="text-accent absolute top-1 right-8 hidden text-[8rem] leading-none opacity-15 md:right-12 md:block"
+        >
+          “
+        </span>
         <AnimatePresence mode="wait" initial={false}>
           <motion.figure
             key={index}
@@ -94,38 +96,40 @@ export function TestimonialsCarousel() {
             exit={reduced ? undefined : { opacity: 0, x: -30 }}
             transition={{ duration: reduced ? 0 : 0.35 }}
           >
-            <blockquote className="type-h3 max-w-4xl font-normal">
+            <blockquote className="relative max-w-4xl text-[clamp(1.65rem,3vw,3rem)] leading-[1.2] font-normal tracking-[-0.035em]">
               “{current.quote}”
             </blockquote>
-            <figcaption className="border-line text-muted mt-9 border-t pt-5 text-sm">
-              <strong className="text-fg">{current.name}</strong> ·{" "}
-              {current.role}
-              <span className="text-accent ml-2">{current.metric}</span>
+            <figcaption className="text-muted mt-8 text-sm">
+              <strong className="text-fg block">{current.name}</strong>
+              <span>{current.role}</span>
+              <span className="text-accent ml-2">· {current.metric}</span>
             </figcaption>
           </motion.figure>
         </AnimatePresence>
-        <div className="absolute right-6 bottom-6 flex gap-2">
-          <button
-            type="button"
-            onClick={() => advance(-1)}
-            aria-label="Previous testimonial"
-            className="border-line text-fg hover:bg-surface-2 grid size-11 place-items-center rounded-full border"
-          >
-            <ArrowLeft aria-hidden="true" className="size-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => advance(1)}
-            aria-label="Next testimonial"
-            className="border-line text-fg hover:bg-surface-2 grid size-11 place-items-center rounded-full border"
-          >
-            <ArrowRight aria-hidden="true" className="size-4" />
-          </button>
+        <div className="border-line mt-8 flex items-center justify-between border-t pt-5">
+          <span className="eyebrow text-muted text-[.62rem]">
+            Client perspective · illustrative
+          </span>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => advance(-1)}
+              aria-label="Previous testimonial"
+              className="border-line text-fg hover:bg-surface-2 grid size-11 place-items-center rounded-full border"
+            >
+              <ArrowLeft aria-hidden="true" className="size-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => advance(1)}
+              aria-label="Next testimonial"
+              className="border-line text-fg hover:bg-surface-2 grid size-11 place-items-center rounded-full border"
+            >
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </button>
+          </div>
         </div>
       </div>
-      <p className="eyebrow text-muted mt-5">
-        0{index + 1} / 0{quotes.length} · Illustrative quote
-      </p>
     </div>
   );
 }

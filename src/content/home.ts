@@ -101,5 +101,9 @@ export const homeCopy = {
     eyebrow: "Have an idea?",
     headline: "Let's build it together.",
     studio: "Kochi, Kerala, India",
+    description:
+      "BIIN is a Kochi-based IT and digital marketing studio connecting product engineering with measurable growth. We build websites and applications, strengthen cloud infrastructure, and develop SEO, content, performance marketing and brand programmes around your goals.",
+    studioDescription:
+      "From Kochi, we work with teams shaping their next digital product or growth chapter.",
   },
 } as const;

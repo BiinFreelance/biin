@@ -4,6 +4,7 @@ import { StepLine } from "@/components/brand/step-line";
 import { Container } from "@/components/ui/container";
 import { contact, nav, socials } from "@/content/site";
 import { homeCopy } from "@/content/home";
+import { services } from "@/content/services";
 import {
   BackToTop,
   FooterEmail,
@@ -19,7 +20,7 @@ export function SiteFooter() {
     <footer
       className={`${styles.footer} ${styles.curtain} theme-maroon bg-bg text-fg`}
     >
-      <Container className="overflow-hidden pt-18 pb-5 md:pt-28">
+      <Container className="overflow-hidden pt-18 pb-5 md:pt-24">
         <div className="grid items-end gap-10 md:grid-cols-[1fr_auto]">
           <div>
             <p className="eyebrow text-muted mb-6">{homeCopy.footer.eyebrow}</p>
@@ -37,24 +38,20 @@ export function SiteFooter() {
         <div className="border-line mt-12 border-t pt-7">
           <FooterEmail />
         </div>
-        <div className="border-line mt-16 grid gap-10 border-t pt-10 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="text-muted mt-10 max-w-4xl text-base leading-relaxed md:text-lg">
+          {homeCopy.footer.description}
+        </p>
+        <div className="border-line mt-12 grid gap-10 border-t pt-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <h3 className="eyebrow text-muted mb-5">Services</h3>
             <nav aria-label="Footer services" className="grid gap-3">
-              {[
-                { label: "Web & App", href: "/services" },
-                { label: "Cloud & DevOps", href: "/services" },
-                { label: "SEO & Content", href: "/services" },
-                { label: "Performance", href: "/services" },
-                { label: "Social & Brand", href: "/services" },
-                { label: "AI & Automation", href: "/services" },
-              ].map((item) => (
+              {services.map((item) => (
                 <Link
-                  key={item.label}
-                  href={item.href as Route}
+                  key={item.slug}
+                  href={`/services/${item.slug}` as Route}
                   className="w-fit text-sm hover:underline"
                 >
-                  {item.label}{" "}
+                  {item.title}{" "}
                   <span aria-hidden="true" className={styles.linkArrow}>
                     ↗
                   </span>
@@ -100,9 +97,10 @@ export function SiteFooter() {
             <h3 className="eyebrow text-muted mb-5">Studio</h3>
             <address className="text-sm not-italic">
               {homeCopy.footer.studio}
-              <br />
-              <span className="text-muted">Street address to be confirmed</span>
             </address>
+            <p className="text-muted mt-3 max-w-xs text-sm leading-relaxed">
+              {homeCopy.footer.studioDescription}
+            </p>
             <KochiClock />
             <a
               className="mt-7 inline-block text-sm underline underline-offset-4"
@@ -116,8 +114,8 @@ export function SiteFooter() {
             <Newsletter />
           </div>
         </div>
-        <StepLine className="text-accent mt-16 h-7 w-full" />
-        <div className="-mx-4 md:-mx-8">
+        <StepLine className="text-accent mt-12 h-7 w-full" />
+        <div className={styles.logoWrap}>
           <FooterLogoGate />
         </div>
         <div className="border-line text-muted mt-3 flex flex-wrap items-center justify-between gap-5 border-t pt-4 text-xs">
